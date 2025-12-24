@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Arwen的圣诞礼物</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --card-red: #b32d2e;
+            --gold: #d4af37;
+            --inside-white: #fff9f0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            perspective: 1500px; /* 3D 透视距离 */
+        }
+
+        /* 贺卡容器 */
+        .card {
+            width: 300px;
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        /* 翻开状态 */
+        .card.open {
+            transform: rotateY(-140deg);
+        }
+
+        /* 卡片正反面通用样式 */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* --- 封面 (红色) --- */
+        .card-front {
+            background-color: var(--card-red);
+            border: 5px solid var(--gold);
+            z-index: 2;
+        }
+
+        .tree-svg {
+            width: 150px;
+            height: 200px;
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 3;
+            stroke-linecap: round;
+        }
+
+        .front-text {
+            color: var(--gold);
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+
+        /* --- 内部 (白色) --- */
+        .card-inside {
+            background-color: var(--inside-white);
+            transform: rotateY(180deg); /* 初始背对观众 */
+            z-index: 1;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .girl-svg {
+            width: 180px;
+            height: 250px;
+            margin-top: 10px;
+        }
+
+        .btn-interact {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: var(--card-red);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+
+        .btn-interact:hover {
+            transform: scale(1.1);
+            background-color: #d43f3a;
+        }
+
+        /* 交互反馈动画 */
+        #message {
+            margin-top: 15px;
+            color: var(--card-red);
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .show-msg {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card" onclick="toggleCard()">
+        <!-- 封面面 -->
+        <div class="card-face card-front">
+            <!-- 简笔画金色圣诞树 -->
+            <svg class="tree-svg" viewBox="0 0 100 120">
+                <path d="M50 10 L20 50 M50 10 L80 50" />
+                <path d="M50 30 L15 75 M50 30 L85 75" />
+                <path d="M50 50 L10 100 M50 50 L90 100" />
+                <path d="M10 100 L90 100" />
+                <rect x="45" y="100" width="10" height="15" fill="#d4af37" stroke="none" />
+                <circle cx="50" cy="10" r="3" fill="white" />
+            </svg>
+            <div class="front-text">Arwen的礼物</div>
+        </div>
+
+        <!-- 内部面 -->
+        <div class="card-face card-inside">
+            <!-- 长头卷发女生简笔画 -->
+            <svg class="girl-svg" viewBox="0 0 100 120">
+                <!-- 卷发 -->
+                <path d="M30 40 Q 20 50, 30 60 T 30 80 T 30 100" fill="none" stroke="black" stroke-width="2"/>
+                <path d="M70 40 Q 80 50, 70 60 T 70 80 T 70 100" fill="none" stroke="black" stroke-width="2"/>
+                <path d="M35 30 Q 50 15, 65 30" fill="none" stroke="black" stroke-width="2" />
+                <!-- 脸部 -->
+                <circle cx="50" cy="45" r="15" fill="none" stroke="black" stroke-width="1.5" />
+                <path d="M47 45 Q 50 48, 53 45" fill="none" stroke="black" />
+                <!-- 大衣 -->
+                <path d="M35 60 L25 100 L75 100 L65 60 Z" fill="none" stroke="black" stroke-width="1.5" />
+                <!-- 礼物 -->
+                <rect x="42" y="75" width="16" height="16" fill="none" stroke="#b32d2e" stroke-width="1.5" />
+                <path d="M42 83 L58 83 M50 75 L50 91" stroke="#b32d2e" stroke-width="1" />
+                <!-- 手 -->
+                <path d="M35 70 L42 80 M65 70 L58 80" stroke="black" stroke-width="1.5" />
+            </svg>
+
+            <button class="btn-interact" onclick="showMessage(event)">拆开礼物</button>
+            <div id="message">🎄 圣诞快乐，Arwen！✨</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard() {
+            const card = document.getElementById('card');
+            card.classList.toggle('open');
+        }
+
+        function showMessage(event) {
+            // 阻止冒泡，防止点击按钮时触发卡片开合
+            event.stopPropagation();
+            const msg = document.getElementById('message');
+            msg.classList.add('show-msg');
+            
+            // 简单的纸屑交互反馈
+            for(let i=0; i<10; i++) {
+                console.log("🎉 撒花！");
+            }
+        }
+    </script>
+</body>
+</html>
